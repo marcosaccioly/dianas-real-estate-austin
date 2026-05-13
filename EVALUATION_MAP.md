@@ -25,7 +25,7 @@ The handoff is the system's central artifact. It's a YAML envelope with 9 requir
 
 The README is structured for the actual primary reader (the team / the client) with reader navigation in the first section directing different audiences to different places.
 
-- [`README.md`](README.md) — the entry. Reader navigation, "what this is" and "what this is NOT," architecture diagram (Mermaid), typical-flow sequence diagram (Mermaid drawn from the real CASE-2026-0001), setup, layer mapping, key decisions, self-test, "adapting beyond real estate."
+- [`README.md`](README.md) — the entry. Reader navigation, "what this is" and "what this is NOT," architecture diagram, typical-flow sequence diagram (drawn from the real CASE-2026-0001), setup, layer mapping, key decisions, self-test, "adapting beyond real estate."
 - [`CLAUDE.md`](CLAUDE.md) — the AI-agent-facing entry. Layer hierarchy and loading rules.
 - [`CONTEXT.md`](CONTEXT.md) — the workflow routing.
 - [`ops/new-hire-day-one.md`](ops/new-hire-day-one.md) — the literal day-one onboarding. Hour-by-hour. The README's "operational in a day" is provable here.
