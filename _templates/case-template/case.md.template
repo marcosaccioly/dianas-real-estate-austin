@@ -1,0 +1,35 @@
+# CASE-YYYY-NNNN-shortslug
+
+> Replace `YYYY-NNNN-shortslug` in the folder name and the heading. Slug is a 1-2 word hint at who/what (e.g., `jordan-buyer`, `mia-seller`, `tomas-rebound`). Numbering is sequential within the year.
+
+**Parties:** [seller name(s)], [buyer name(s)], [listing agent], [our agent], [other agent if any]
+**Property:** [address — anonymize when committing to public/shared repo]
+**Status:** intake | active | at_risk | blocked | closed | dead
+
+## Key dates
+
+> Fill what applies; remove what doesn't. Buyer-side and seller-side have different sets.
+
+- Inspection deadline: YYYY-MM-DD
+- Appraisal deadline: YYYY-MM-DD
+- Financing contingency: YYYY-MM-DD
+- Closing: YYYY-MM-DD
+
+## Open items
+
+- [ ] item 1 (owed by: [person], due: [date])
+- [ ] item 2
+
+## Documents
+
+- [Doc name] — [storage type]: [location]
+
+## Handoff log
+
+> One line per handoff. Add as the case progresses.
+
+- HO-001 (YYYY-MM-DD): [from] → [to], status: [open|in_progress|done] — [one-line summary]
+
+## Notes
+
+> Free text, optional. Anything the next person needs to know that doesn't fit above.

@@ -1,0 +1,22 @@
+handoff_id: HO-003
+case_id: CASE-2026-0001-buyer-A
+from_role: 02_property_research
+to_role: 03_client_communication
+agent_owner: agent-marcus
+created_at: 2026-01-23
+status: done
+ask: "Draft initial outreach to Buyer A. Schedule a showing for 2400 Maplewood; suggest two more options from the brief; preview the offer-rationale conversation."
+
+payload:
+  research_brief:
+    subject: "North District + East Riverside, $600-700K, 3 BR / 2 BA, character preferred (Buyer A & partner)"
+    primary_focus: "2400 Maplewood (their original interest)"
+    artifact_location: "cases/CASE-2026-0001-buyer-A/artifacts/research-brief.md"
+    comparables_count: 4
+    recommendations_summary:
+      highlight: "2400 Maplewood is in strong position for their budget and profile. Yard + 2019 roof + comp-supported price band ($660-680K landing zone). Worth scheduling within 7 days — character + budget fit increasingly rare in this band."
+      temper: "Kitchen is dated. If renovation-averse, set expectation early. Estimated $25-35K refresh. Math still works against $712K updated comp."
+
+  source_note: "Reused neighborhood notes and 2 of 6 comps from CASE-2025-0091-aaron-buyer (closed, similar area). Refreshed 4 comps and added 1 new for direct property focus. Reuse saved an estimated 65 minutes of research time."
+
+  thin_comp_flag: false

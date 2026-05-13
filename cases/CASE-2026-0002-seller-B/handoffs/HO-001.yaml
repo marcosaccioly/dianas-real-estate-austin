@@ -1,0 +1,23 @@
+handoff_id: HO-001
+case_id: CASE-2026-0002-seller-B
+from_role: 00_orchestrator
+to_role: 01_lead_qualifier
+agent_owner: diana
+created_at: 2026-01-23
+status: done
+ask: "Run intake call with Seller B. Referral from a past client (relationship warm). Capture timeline, target price, property details, constraints."
+
+payload:
+  routing_rationale:
+    situation: "Referral inquiry from past client. Potential seller, likely ready to list given referral context (past client doesn't pass us casually)."
+    specialist: 01_lead_qualifier
+    why: "Even a warm referral runs through qualification — we need timeline, target, property details before we can proceed. Diana takes the call directly because the relationship is high-trust and she's the lead on this segment."
+
+  source_message:
+    channel: phone
+    received_at: "2026-01-23T10:30:00"
+    body_summary: "Past client referred Seller B; they're considering listing within next 30 days. Property is in North District. Would like Diana to make first contact."
+
+  context:
+    referral_source: "Past client CASE-2024-0042 (anonymized for this illustrative case)"
+    note: "Past client mentioned Seller B previously felt rushed by another agent; tone of intake should signal 'we move at your pace.'"

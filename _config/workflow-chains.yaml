@@ -1,0 +1,108 @@
+# workflow-chains.yaml
+#
+# Which next-step is valid from which state.
+#
+# Reading this file: each chain is a named sequence of handoffs. The "steps" describe
+# the from→to transitions and the condition that makes that transition appropriate.
+# A specialist about to send a handoff should look here to confirm the destination
+# is a valid next step. If the move you want to make isn't in any chain, add it here
+# first (Friday review) instead of breaking the pattern.
+#
+# Roles:
+#   00_orchestrator | 01_lead_qualifier | 02_property_research |
+#   03_client_communication | 04_transaction_coordinator
+
+workflow_chains:
+
+  - name: new_inquiry_buyer
+    description: A buyer reaches out, intent unverified.
+    steps:
+      - from: 00_orchestrator
+        to: 01_lead_qualifier
+        when: "Intent unknown or unverified, or new contact."
+      - from: 01_lead_qualifier
+        to: 02_property_research
+        when: "Buyer qualified with specific area or property in mind."
+      - from: 02_property_research
+        to: 03_client_communication
+        when: "Research brief complete, ready for first outreach."
+
+  - name: new_inquiry_seller
+    description: A potential seller reaches out.
+    steps:
+      - from: 00_orchestrator
+        to: 01_lead_qualifier
+        when: "Always — initial seller intent and timeline capture."
+      - from: 01_lead_qualifier
+        to: 04_transaction_coordinator
+        when: "Qualified seller with timeline, ready to list."
+      - from: 04_transaction_coordinator
+        to: 03_client_communication
+        when: "Listing materials need preparation or seller comms drafting."
+
+  - name: nurture_loop
+    description: Lead is qualified but timeline is too long for active deal motion.
+    steps:
+      - from: 01_lead_qualifier
+        to: 03_client_communication
+        when: "Qualified but timeline >6 months — needs nurture cadence, not active research."
+
+  - name: showing_to_offer
+    description: Buyer attended a showing, considering an offer.
+    steps:
+      - from: 03_client_communication
+        to: 02_property_research
+        when: "Buyer wants comps to anchor an offer price."
+      - from: 02_property_research
+        to: 03_client_communication
+        when: "Comps and rationale ready — draft the offer-presentation comm."
+
+  - name: contract_to_close
+    description: Deal is signed and live; coordination is the bottleneck.
+    steps:
+      - from: 03_client_communication
+        to: 04_transaction_coordinator
+        when: "Contract signed — handoff coordination duties."
+      - from: 04_transaction_coordinator
+        to: 03_client_communication
+        when: "Client comm needed — status update, milestone, or risk flag."
+        note: "This pair loops as needed until the deal closes or fails."
+
+  - name: competing_offer_received
+    description: An active listing receives a competing offer.
+    steps:
+      - from: 04_transaction_coordinator
+        to: 03_client_communication
+        when: "Always — seller needs strategy comm to decide counter / accept / reject."
+      - from: 03_client_communication
+        to: 04_transaction_coordinator
+        when: "Decision made — execute the counter or accept."
+
+  - name: inspection_issue
+    description: Inspection surfaces a material issue (buyer side).
+    steps:
+      - from: 04_transaction_coordinator
+        to: 02_property_research
+        when: "Need to assess impact on value — pull comps adjusted for the issue."
+      - from: 02_property_research
+        to: 04_transaction_coordinator
+        when: "Adjusted valuation ready."
+      - from: 04_transaction_coordinator
+        to: 03_client_communication
+        when: "Draft the negotiation comm to listing side."
+
+  - name: post_close
+    description: Deal closed.
+    steps:
+      - from: 04_transaction_coordinator
+        to: 03_client_communication
+        when: "Always — thank-you, post-close cadence, referral ask in 30/60/90."
+
+# Adding a chain:
+#   1. Name it after the situation, not the role (e.g., "competing_offer_received", not "transaction_to_comms").
+#   2. Write the description in one sentence.
+#   3. Each step has from, to, when. Optional: note (for loop or special behavior).
+#   4. If you find yourself adding the same step to three chains, that's a pattern — promote it to its own named chain.
+#
+# Removing a chain:
+#   Don't, unless the situation has truly stopped happening. Mark deprecated with a comment instead.

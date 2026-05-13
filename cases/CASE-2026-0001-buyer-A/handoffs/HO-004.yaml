@@ -1,0 +1,21 @@
+handoff_id: HO-004
+case_id: CASE-2026-0001-buyer-A
+from_role: 03_client_communication
+to_role: 03_client_communication              # self-handoff: draft is ready, agent reviews and sends
+agent_owner: agent-marcus
+created_at: 2026-01-23
+status: done                                  # status moved to done after agent-marcus reviewed and sent
+ask: "Marcus to review the draft outreach to Buyer A, edit if needed, send."
+
+payload:
+  comm_drafted:
+    artifact_location: "cases/CASE-2026-0001-buyer-A/artifacts/draft-001-buyer-a-outreach.md"
+    channel: email
+    recipient: "Buyer A & partner"
+    voice_file: "_config/voice/agent-marcus.md"
+    suggested_send: "today by 5pm"
+    situation_summary: "Buyer A reached out about 2400 Maplewood. Research done (HO-003). Goal: schedule showing within 7 days, preview offer-rationale conversation."
+    notes_for_agent: "Lean on showing the math early because they mentioned they're analytical. If you'd rather start with the showing and bring math to the in-person, swap paragraphs 2 and 3. Both work."
+
+  approval_state: agent_approved_and_sent      # transitioned from pending_agent_review when agent-marcus sent
+  sent_at: "2026-01-23T16:42:00"

@@ -1,0 +1,21 @@
+handoff_id: HO-003
+case_id: CASE-2026-0002-seller-B
+from_role: 02_property_research
+to_role: 03_client_communication
+agent_owner: diana
+created_at: 2026-01-23
+status: done
+ask: "Pricing brief for 2812 Wren Lane delivered. Recommended list at $819K. Use this for the listing prep meeting Friday with Seller B; pricing strategy conversation is the centerpiece."
+
+payload:
+  research_brief:
+    subject: "Pricing strategy for 2812 Wren Lane (Seller B)"
+    artifact_location: "cases/CASE-2026-0002-seller-B/artifacts/listing-research.md"
+    comparables_count: 3
+    recommendations_summary:
+      highlight: "Lot, mature trees, and 2014 primary-suite addition are the differentiators. Recommend listing at $819K (mid-range of plausible). Realistic close $795-825K based on adjusted comps. Above $830K is possible but adds days-on-market risk."
+      temper: "Seller B hopes for $850K. The math doesn't fully support it given current comps. Diana should set expectations frankly — list at $819K and let possible bidding push toward $830-840K, vs. listing at $850K and adjusting down which signals weakness."
+
+  source_note: "No direct reuse — atypical property in this micro-area (large lot + addition). Built from scratch with adjusted comps. Noted in case for future similar lots in this neighborhood."
+
+  thin_comp_flag: true

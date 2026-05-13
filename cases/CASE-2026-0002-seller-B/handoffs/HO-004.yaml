@@ -1,0 +1,33 @@
+handoff_id: HO-004
+case_id: CASE-2026-0002-seller-B
+from_role: 03_client_communication
+to_role: 04_transaction_coordinator
+agent_owner: diana
+created_at: 2026-01-26
+status: done
+ask: "Listing agreement signed at the Friday meeting with Seller B. Kickoff transaction coordination."
+
+payload:
+  transaction_kickoff:
+    contract_signed_date: 2026-01-26
+    parties:
+      seller: "Seller B (anonymized)"
+      listing_agent: "diana"
+    property_address: "2812 Wren Lane, North District (fictional)"
+    list_price: 819000
+    key_dates:
+      photographer: 2026-01-29
+      lockbox_install: 2026-02-01
+      listing_live: 2026-02-02
+      first_showings: 2026-02-03
+      target_under_contract: 2026-02-23
+      target_close: 2026-04-01
+    open_items:
+      - "Stager confirmation (Seller B handling — light staging only, two kids' bedrooms still set up)"
+      - "Lockbox install"
+      - "MLS listing description draft (03 will draft from research brief)"
+      - "Drone photo decision (Seller B + Diana — yes/no based on lot)"
+      - "Welcome-to-listing email to Seller B (03 will draft)"
+
+  context:
+    note: "Seller B felt rushed by previous agent — Diana committed to weekly check-in cadence with no pressure tone. Friday review notes should track whether the cadence is being honored as offers (or absence of offers) materialize."

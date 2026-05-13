@@ -1,0 +1,33 @@
+handoff_id: HO-002
+case_id: CASE-2026-0001-buyer-A
+from_role: 01_lead_qualifier
+to_role: 02_property_research
+agent_owner: agent-marcus
+created_at: 2026-01-22
+status: done
+ask: "Pull research brief: North District + East Riverside, $600-700K, 3 BR / 2 BA SFR or townhome with yard, character preferred over new build. Plus 2400 Maplewood specifically (their original interest)."
+
+payload:
+  qualified_lead:
+    intent: buyer
+    budget_range: "$600,000 - $700,000"
+    timeline: "3-6 months (pre-approval expires August 2026)"
+    location_preferences:
+      - "North District (preferred)"
+      - "East Riverside (if value justifies)"
+    must_haves:
+      - "3 bedrooms"
+      - "2 bathrooms"
+      - "Yard (have a dog)"
+      - "Parking"
+    nice_to_haves:
+      - "Walkable to coffee/groceries"
+      - "Updated kitchen"
+      - "Character (not new build)"
+    constraints:
+      - "Pre-approved at $720K, expires August 2026"
+      - "Currently leasing, lease ends May 2026"
+      - "Need to close before pre-approval expires"
+
+  recommended_chain: new_inquiry_buyer
+  next_step_taken_by_qualifier: "Sent confirmation email summarizing what we discussed; promised research brief within 48h."

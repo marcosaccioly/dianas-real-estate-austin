@@ -1,0 +1,38 @@
+handoff_id: HO-005
+case_id: CASE-2026-0002-seller-B
+from_role: 04_transaction_coordinator
+to_role: 03_client_communication
+agent_owner: diana
+created_at: 2026-01-26
+status: done
+ask: "Draft MLS listing description and welcome-to-listing email for Seller B. Both should reflect Diana's voice, not generic listing agency tone."
+
+payload:
+  comm_draft_request:
+    drafts_needed:
+      - type: mls_listing_description
+        source: "research_brief from HO-003 (artifact: cases/CASE-2026-0002-seller-B/artifacts/listing-research.md)"
+        tone: "warm-but-honest (Diana's voice — see _config/voice/diana.md)"
+        must_include:
+          - "Lot (7,000 sqft)"
+          - "Mature trees"
+          - "2014 primary-suite addition"
+          - "Mid-century character"
+        must_avoid:
+          - "Marketing-speak adjectives without grounding ('stunning,' 'incredible,' 'must-see')"
+          - "Generic descriptors that don't differentiate the property"
+          - "Hyperbole about appreciation potential"
+
+      - type: client_welcome_email
+        recipient: "Seller B"
+        situation: "Listing agreement signed Friday. Want to summarize timeline, what's owed by whom, and how we'll communicate during the active period — in writing so Seller B has it for reference."
+        tone: "warm-but-clear (Diana's voice)"
+        must_include:
+          - "Key dates (photographer, listing live, first showings, target under contract)"
+          - "What Seller B owes (stager confirmation, drone photo decision, kids' bedroom flexibility for showings)"
+          - "What Diana / team owes (lockbox install, MLS description, weekly check-in calls)"
+          - "Communication pattern during active listing (weekly call Mondays, text for time-sensitive)"
+        must_avoid:
+          - "AI-voice openers ('I hope this email finds you well')"
+          - "Generic enthusiasm ('We're so excited to work with you!')"
+          - "Excessive thanks (one acknowledgment is enough)"

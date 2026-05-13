@@ -1,0 +1,28 @@
+handoff_id: HO-008
+case_id: CASE-2026-0002-seller-B
+from_role: 04_transaction_coordinator
+to_role: 03_client_communication
+agent_owner: diana
+created_at: 2026-02-08
+status: open
+ask: "Draft strategy comm to Seller B. Two offers in motion: Offer A ($805K, written this morning, conventional financing), Offer B (expected tonight, ~$815K). Seller decision needed by end of day so we can respond before both expire."
+
+payload:
+  comm_draft_request:
+    channel: text
+    recipient: "Seller B"
+    situation: "Two offers, decision required by end of day. Seller B is at her kid's recital tonight — agreed in advance: only short texts during recitals. Decision points must be clear and fit in 5 sentences max."
+    tone: "decisive but not pressuring (Diana's voice — see _config/voice/diana.md)"
+    must_include:
+      - "Both offer numbers and channel ($805K conventional vs. expected ~$815K)"
+      - "Three options (counter the $805 today, accept the $805 to lock, or wait for tonight's expected offer)"
+      - "Diana's recommendation with reasoning ('wait for tonight' — leverage either way)"
+      - "How Seller B responds (text 'wait' or call if she wants to talk)"
+    must_avoid:
+      - "Long explanation that won't be read during a recital"
+      - "Marketing-speak about competitive market dynamics"
+      - "Pressure language ('we need to decide NOW')"
+
+  decision_required_by: "2026-02-08T20:00:00 (end of day, both offers expire EOD)"
+
+  artifact_reference: "cases/CASE-2026-0002-seller-B/artifacts/counter-strategy.md (full strategy memo for Diana's reference; not for client)"

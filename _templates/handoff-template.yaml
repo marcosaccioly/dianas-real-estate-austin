@@ -1,0 +1,31 @@
+# Handoff envelope template.
+#
+# See _config/HANDOFF_SCHEMA.md for the canonical schema and the common payload shapes.
+# Copy this file into cases/CASE-YYYY-NNNN-shortslug/handoffs/HO-NNN.yaml and fill in.
+
+handoff_id: HO-NNN                              # increment within the case
+case_id: CASE-YYYY-NNNN-shortslug
+from_role: 00_orchestrator                      # one of: 00_orchestrator | 01_lead_qualifier | 02_property_research | 03_client_communication | 04_transaction_coordinator
+to_role: 01_lead_qualifier                      # same set; must be a valid next-step per workflow-chains.yaml
+agent_owner: agent-marcus                       # human owner; matches a file in _config/voice/
+created_at: YYYY-MM-DD
+status: open                                    # open | in_progress | done
+ask: "One sentence — what is being requested. If you need two sentences, split the handoff."
+
+payload:
+  # Pick the shape that matches the type of handoff.
+  # See _config/HANDOFF_SCHEMA.md for shapes:
+  #   qualified_lead, research_brief, comm_draft_request,
+  #   transaction_kickoff, risk_flag, comm_drafted, routing_rationale.
+  #
+  # Example shape (qualified_lead, from 01 → 02):
+  qualified_lead:
+    intent: buyer
+    budget_range: "$X - $Y"
+    timeline: "X months"
+    location_preferences: []
+    must_haves: []
+    nice_to_haves: []
+    constraints: []
+  recommended_chain: new_inquiry_buyer          # match a chain name from workflow-chains.yaml
+  next_step_taken_by_qualifier: "what was just done with the lead"

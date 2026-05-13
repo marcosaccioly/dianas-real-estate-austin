@@ -1,0 +1,29 @@
+handoff_id: HO-002
+case_id: CASE-2026-0002-seller-B
+from_role: 01_lead_qualifier
+to_role: 04_transaction_coordinator
+agent_owner: diana
+created_at: 2026-01-23
+status: done
+ask: "Initiate listing kickoff for Seller B at 2812 Wren Lane. Ready to list within 30 days, target close before school year. Coordinator to scope listing prep; will need pricing brief from research before listing comm goes out."
+
+payload:
+  qualified_lead:
+    intent: seller
+    target_sale_price: "$800,000 - $850,000"
+    minimum_acceptable_net: "$760,000"
+    timeline: "List within 30 days, sold by August 2026"
+    property_address: "2812 Wren Lane, North District (fictional)"
+    property_summary: "4 BR / 3 BA, 7,000 sqft lot, owned 11 years; mid-century original with 2014 custom rear addition (primary suite)"
+    must_haves:
+      - "24h showing notice (still occupied)"
+      - "Net at least $760K after costs"
+    constraints:
+      - "Still residing in the house"
+      - "Two kids' bedrooms set up — light staging only"
+    context:
+      - "Referral from past client — relationship warm"
+      - "Felt rushed by another agent — Diana setting tone of 'we move at your pace'"
+
+  recommended_chain: new_inquiry_seller
+  next_step_taken_by_qualifier: "Diana confirmed listing prep meeting Friday at the property. Asked Seller B to think through 'what success looks like for you' between now and Friday."

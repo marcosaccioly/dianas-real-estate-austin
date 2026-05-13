@@ -1,0 +1,23 @@
+handoff_id: HO-001
+case_id: CASE-2026-0001-buyer-A
+from_role: 00_orchestrator
+to_role: 01_lead_qualifier
+agent_owner: agent-marcus
+created_at: 2026-01-22
+status: done
+ask: "Run intake call with Buyer A. Confirm pre-approval, capture timeline, location range, must-haves. They're warm — schedule within 24h."
+
+payload:
+  routing_rationale:
+    situation: "New contact, buyer intent, mentioned pre-approval and budget, asked for callback this week."
+    specialist: 01_lead_qualifier
+    why: "New contact with verbal intent but no structured profile yet. Need anchor questions before we can usefully research the listing or schedule."
+
+  source_message:
+    channel: email
+    received_at: "2026-01-22T09:14:00"
+    body_summary: "Couple, pre-approved ~$700K, mentioned the 2400 Maplewood listing, requested callback this week."
+
+  context:
+    referenced_listing: "2400 Maplewood (North District, anonymized)"
+    note: "Listing is one of ours — flag the address in qualifier output so research can pull comps efficiently."
