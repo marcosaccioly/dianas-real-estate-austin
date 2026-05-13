@@ -30,50 +30,63 @@ Beyond the five required folders, four supporting folders that hold the system t
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    INBOX[External request<br/>email · text · referral · report] --> ORCH[00_orchestrator/]
-    ORCH -->|new buyer| QUAL[01_lead_qualifier/]
-    ORCH -->|new seller| QUAL
-    ORCH -->|returning client| RES[02_property_research/]
-    ORCH -->|live-deal artifact| COORD[04_transaction_coordinator/]
-    QUAL -->|active buyer| RES
-    QUAL -->|nurture| COMM[03_client_communication/]
-    QUAL -->|qualified seller| COORD
-    RES -->|brief done| COMM
-    COMM -->|contract signed| COORD
-    COORD -->|status / risk / decision| COMM
-    COORD -->|inspection issue| RES
-    COMM -.draft for agent review.-> COMM
+```
+INBOX  external request
+       (email · text · referral · report)
+  │
+  ▼
+[ORCH]  00_orchestrator
+  ├─► [QUAL]  new buyer / new seller
+  ├─► [RES]   returning client
+  └─► [COORD] live-deal artifact
 
-    style ORCH fill:#fef3c7,stroke:#92400e
-    style QUAL fill:#dbeafe,stroke:#1e40af
-    style RES fill:#dcfce7,stroke:#166534
-    style COMM fill:#fce7f3,stroke:#9f1239
-    style COORD fill:#e9d5ff,stroke:#6b21a8
+[QUAL]  01_lead_qualifier
+  ├─► [RES]   active buyer
+  ├─► [COMM]  nurture
+  └─► [COORD] qualified seller
+
+[RES]   02_property_research
+  └─► [COMM]  brief done
+
+[COMM]  03_client_communication
+  ├─► [COORD] contract signed
+  └─► [COMM]  draft for agent review (loop)
+
+[COORD] 04_transaction_coordinator
+  ├─► [COMM]  status / risk / decision
+  └─► [RES]   inspection issue
 ```
 
 ## How a typical request flows
 
 Walk a real one — from `cases/CASE-2026-0001-buyer-A/`:
 
-```mermaid
-sequenceDiagram
-    participant Buyer as Buyer A (external)
-    participant O as 00_orchestrator
-    participant Q as 01_lead_qualifier
-    participant R as 02_property_research
-    participant C as 03_client_communication
-    participant Agent as agent-marcus
-
-    Buyer->>O: Email about 2400 Maplewood
-    O->>Q: HO-001 — qualify, schedule callback
-    Q->>R: HO-002 — qualified buyer, $600-700K, North District
-    Note over R: Reuse-before-rebuild:<br/>Found CASE-2025-0091<br/>Reused 2 of 6 comps,<br/>saved ~65 min
-    R->>C: HO-003 — research brief done, draft outreach
-    C->>C: HO-004 — draft ready for agent review
-    C->>Agent: Agent reviews, edits, sends
-    Agent-->>Buyer: Outreach email sent
+```
+Buyer A (external)
+  │  Email about 2400 Maplewood
+  ▼
+00_orchestrator
+  │  HO-001 — qualify, schedule callback
+  ▼
+01_lead_qualifier
+  │  HO-002 — qualified buyer,
+  │           $600–700K, North District
+  ▼
+02_property_research
+  │  (reuse-before-rebuild: found
+  │   CASE-2025-0091, reused 2 of 6
+  │   comps, saved ~65 min)
+  │  HO-003 — research brief done,
+  │           draft outreach
+  ▼
+03_client_communication
+  │  HO-004 — draft ready for agent review
+  ▼
+agent-marcus
+  │  reviews, edits, sends
+  ▼
+Buyer A
+     Outreach email sent
 ```
 
 Every arrow is a YAML file in `cases/CASE-2026-0001-buyer-A/handoffs/`. Open them. The work is the artifact, the artifact is the work.
