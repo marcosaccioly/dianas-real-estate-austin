@@ -4,6 +4,8 @@ A folder-based operating system for a 4-person boutique residential real estate 
 
 ## Quick orientation
 
+- If you **already know what you need to do** and just want the right file → [`START_HERE.md`](START_HERE.md). One-page task-based map.
+- If you want to **try the system end-to-end before trusting it** → [`cases/CASE-2026-0003-skeleton/WALKTHROUGH.md`](cases/CASE-2026-0003-skeleton/WALKTHROUGH.md). 45-60 min guided self-walk.
 - If you're **Diana or someone on the team** → read this README, then walk `cases/CASE-2026-0001-buyer-A/` to see the system in motion.
 - If you're **a new team member on day one** → jump to [`ops/new-hire-day-one.md`](ops/new-hire-day-one.md). Hour-by-hour for your first day.
 - If you're **adapting this for a different boutique** → see [Adapting beyond real estate](#adapting-beyond-real-estate) at the bottom.
@@ -186,6 +188,7 @@ What changes:
 ```
 .
 ├── README.md                                         (this file — public entry)
+├── START_HERE.md                                     (one-page task-based map)
 ├── CLAUDE.md                                         (entry for AI agents — workspace map)
 ├── CONTEXT.md                                        (workflow routing)
 ├── EVALUATION_MAP.md                                 (for reviewers)
@@ -203,8 +206,9 @@ What changes:
 │   └── voice/                                        (one file per team member)
 ├── _templates/                                       (starting points)
 ├── cases/                                            (live deals — illustrative cases pre-loaded)
-│   ├── CASE-2026-0001-buyer-A/
-│   └── CASE-2026-0002-seller-B/
+│   ├── CASE-2026-0001-buyer-A/                       (new_inquiry_buyer chain, end-to-end)
+│   ├── CASE-2026-0002-seller-B/                     (new_inquiry_seller + competing_offer_received)
+│   └── CASE-2026-0003-skeleton/                     (empty case + WALKTHROUGH.md for self-test)
 ├── ops/                                              (cadence)
 │   ├── new-hire-day-one.md
 │   └── friday-review.md
